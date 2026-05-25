@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: sim_cards_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sim_cards_db
+      POSTGRES_USER: sim_user
+      POSTGRES_PASSWORD: sim_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - sim_cards_pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+      - ./queries.sql:/queries.sql:ro
+
+volumes:
+  sim_cards_pgdata:
